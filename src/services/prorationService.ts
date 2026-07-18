@@ -20,6 +20,6 @@ export function proratedBaseCents(
   changeDate: string,
 ): Cents {
   const daysInPeriod = Math.round(daysBetween(periodStart, periodEnd));
-  const daysRemaining = Math.floor(daysBetween(changeDate, periodEnd));
+  const daysRemaining = Math.ceil(daysBetween(changeDate, periodEnd));
   return Math.round((monthlyCents * daysRemaining) / daysInPeriod);
 }

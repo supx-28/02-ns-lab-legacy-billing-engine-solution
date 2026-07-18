@@ -32,7 +32,7 @@ export async function buildInvoice(input: BillingInput): Promise<Invoice> {
   const discountCents = Math.min(input.creditCents, subtotalCents);
   const taxable = subtotalCents - discountCents;
 
-  const taxCents = taxOf(subtotalCents);
+  const taxCents = taxOf(taxable);
   const totalCents = taxable + taxCents;
 
   const lines: InvoiceLine[] = [

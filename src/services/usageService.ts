@@ -10,10 +10,10 @@ export async function totalUsageCents(subscriptionId: string): Promise<Cents> {
   const records = await usageRepo.forSubscription(subscriptionId);
   let total = 0;
 
-  records.forEach(async (r) => {
+  for (const r of records) {
     const rate = await ratePerUnit();
     total += r.units * rate;
-  });
+  }
 
   return total;
 }
