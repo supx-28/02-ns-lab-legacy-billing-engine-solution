@@ -1,9 +1,9 @@
-import { Invoice, InvoiceLine } from '../types';
+import { Statement, StatementLine } from '../types';
 
 /** Render a plain-text statement from an invoice. */
-export function renderStatement(invoice: Invoice): string {
+export function renderStatement(invoice: Statement): string {
   const body = invoice.lines
-    .map((line: InvoiceLine) => `${line.label}: ${line.amountCents}`)
+    .map((line: StatementLine) => `${line.label}: ${line.amount}`)
     .join('\n');
   return `${body}\nTOTAL: ${invoice.totalCents}`;
 }
